@@ -1,632 +1,311 @@
-
 <!DOCTYPE html>
-<html lang="fr">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-          content="Portfolio de Chloé Celse, technicienne systèmes et réseaux.">
-
-    <title>Chloé Celse | Mon portfolio informatique</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Seed Atlas Desktop - Explore World Seeds and Biomes on Windows</title>
+<meta name="description" content="Minecraft Seed Atlas Desktop is a Windows companion app for Minecraft Java Edition. Browse world seeds, compare biomes, and explore maps with a simple, friendly desktop tool.">
+<meta name="keywords" content="biomes, desktop-app, gaming-tools, minecraft, seed-mapping, windows, world-seeds, minecraft seed atlas, seed explorer, biome map">
+<meta name="author" content="Minecraft Seed Atlas Desktop">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#4b2ea8">
+<link rel="canonical" href="https://github.com/coreferent-line76/minecraft-seed-atlas-desktop">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Minecraft Seed Atlas Desktop - Explore World Seeds and Biomes on Windows">
+<meta property="og:description" content="A Windows companion for Minecraft Java Edition focused on world seeds, biomes, and map exploration. Download the packaged release and start exploring.">
+<meta property="og:url" content="https://github.com/coreferent-line76/minecraft-seed-atlas-desktop">
+<meta property="og:site_name" content="minecraft-seed-atlas-desktop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Minecraft Seed Atlas Desktop - Explore World Seeds and Biomes on Windows">
+<meta name="twitter:description" content="Browse world seeds, compare biomes, and explore maps in a friendly Windows desktop companion for Minecraft Java Edition.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Minecraft Seed Atlas Desktop",
+  "operatingSystem": "Windows",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "A Windows companion project for Minecraft Java Edition, focused on world seeds, biomes and map exploration.",
+  "url": "https://github.com/coreferent-line76/minecraft-seed-atlas-desktop",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --ink: #1c2230;
+    --muted: #54607a;
+    --line: #e2e7f0;
+    --brand: #4b2ea8;
+    --brand-dark: #38207f;
+    --bg: #f5f7fb;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 22px 64px 22px;
+  }
+  header.hero {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 40px 32px;
+    box-shadow: 0 10px 30px rgba(28, 34, 48, 0.07);
+    text-align: center;
+    margin-bottom: 34px;
+  }
+  h1 {
+    font-size: clamp(1.55rem, 4.2vw, 2.2rem);
+    line-height: 1.3;
+    margin: 0 0 18px 0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  h2 {
+    font-size: clamp(1.22rem, 3vw, 1.5rem);
+    line-height: 1.35;
+    margin: 44px 0 14px 0;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  h3 {
+    font-size: 1.06rem;
+    margin: 26px 0 8px 0;
+    color: var(--brand-dark);
+  }
+  p {
+    margin: 0 0 16px 0;
+    color: #2c3446;
+  }
+  .lead {
+    font-size: 1.08rem;
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 auto 26px auto;
+  }
+  ul, ol {
+    margin: 0 0 18px 0;
+    padding-left: 22px;
+  }
+  li { margin-bottom: 9px; }
+  a { color: var(--brand); }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #4b2ea8 0%, #7a3fc4 55%, #b0389b 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.06rem;
+    padding: 17px 34px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(75, 46, 168, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover, .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(75, 46, 168, 0.36);
+    color: #ffffff;
+  }
+  .btn-note {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(28, 34, 48, 0.05);
+  }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 22px 18px 62px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 10px rgba(28, 34, 48, 0.04);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 18px;
+    top: 17px;
+    width: 30px;
+    height: 30px;
+    background: var(--brand);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .q {
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .a { color: var(--muted); margin-bottom: 18px; }
+  .kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--brand);
+    background: #efeafc;
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 18px;
+    font-weight: 700;
+  }
+  footer {
+    margin-top: 46px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .wrap { padding: 20px 14px 48px 14px; }
+    header.hero { padding: 28px 20px; border-radius: 14px; }
+    .card { padding: 18px 18px; }
+    .steps li { padding: 16px 16px 16px 56px; }
+  }
+</style>
 </head>
-
 <body>
-
-    <!-- BARRE DE NAVIGATION -->
-
-    <header>
-        <nav>
-
-            <a href="#accueil" class="logo">
-                CELSE CHLOE
-            </a>
-
-            <ul>
-                <li><a href="#accueil">Accueil</a></li>
-                <li><a href="#apropos">À propos</a></li>
-                <li><a href="#competences">Compétences</a></li>
-                <li><a href="#projets">Projets</a></li>
-                <li><a href="#cv">CV</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-
-        </nav>
-    </header>
-
-    <main>
-
-        <!-- PAGE D'ACCUEIL -->
-
-        <section id="accueil" class="hero">
-
-            <div class="hero-content">
-
-                <p class="eyebrow">
-                    ✧ Bienvenue dans mon univers !
-                </p>
-
-                <h1>
-                    Bonjour, moi c'est
-                    <span>Chloé</span>
-                </h1>
-
-                <h2>
-                    Technicienne Supérieure Systèmes et Réseaux
-                </h2>
-
-                <p class="hero-description">
-                    Bienvenue dans mon univers informatique !
-                    <br><br>
-                    Vous découvrirez ici mes projets, mes expérimentations.
-                    Dans ce portfolio, je souhaite partager mon évolution
-                    professionnelle, mes découvertes et mes expériences,
-                    tout en privilégiant l'échange et le partage de connaissances.
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="#projets" class="btn-primary">
-                        Découvrir mes projets
-                    </a>
-
-                    <a href="#contact" class="btn-secondary">
-                        Me contacter
-                    </a>
-
-                </div>
-
-                <p class="signature">
-                   ♡ Réseaux, Systèmes, Virtualisation, Code &amp; Curiosité ♡
-                </p>
-
-            </div>
-
-            <div class="hero-visual">
-
-                <div class="illustration hero-illustration"
-                     role="img"
-                     aria-label="Illustration d'un bureau informatique cozy">
-
-                    <span class="sparkle sparkle-one">✦</span>
-                    <span class="sparkle sparkle-two">✧</span>
-                    <span class="sparkle sparkle-three">✦</span>
-
-            </div>
-
-        </section>
-
-
-        <!-- À PROPOS -->
-
-        <section id="apropos" class="section">
-
-            <div class="section-heading">
-                <p class="eyebrow">01 — Mon parcours</p>
-                <h2>Un peu de mon histoire</h2>
-            </div>
-
-            <div class="about-card">
-
-                <div class="about-icon" aria-hidden="true">
-                    📖
-                </div>
-
-                <div>
-
-                   <h3>Une reconversion professionnelle</h3>
-
-<p>
-    Après 10 ans en tant qu'adjointe de direction dans la grande distribution,
-    j'ai choisi de me reconvertir dans le domaine de l'informatique en suivant
-    une formation de Technicienne Supérieure Systèmes et Réseaux.
-</p>
-
-<p>
-    Mon stage au sein du service informatique de la mairie de La Londe-les-Maures
-    a été une expérience particulièrement enrichissante, durant laquelle j'ai pu
-    approfondir mes connaissances, gagner en autonomie et contribuer à la
-    réalisation de projets informatiques concrets, notamment :
-</p>
-
-<ul>
-    <li>
-        Le déploiement d'un coffre-fort de mots de passe avec Vaultwarden.
-    </li>
-
-    <li>
-        La mise en place d'une solution d'authentification unique (SSO) avec Authelia.
-    </li>
-
-    <li>
-        La sensibilisation à la cybersécurité auprès des agents municipaux,
-        à travers le déploiement de diaporamas sur les écrans de veille
-        via les stratégies de groupe (GPO).
-    </li>
-
-    <li>
-        Le support informatique : installation et configuration de postes
-        de travail, d'imprimantes et de vidéoprojecteurs, ainsi que
-        l'assistance aux utilisateurs.
-    </li>
-</ul>
-
-<p>
-    Ces missions, parmi de nombreuses autres, m'ont permis de développer
-    mes compétences techniques, de découvrir de nouvelles technologies
-    et de confirmer mon intérêt pour l'administration des systèmes et réseaux.
-</p>
-
-<p>
-    Aujourd'hui, je veux continuer à apprendre, approfondir mes connaissances
-    et partager mes réalisations à travers ce portfolio.
-</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- COMPÉTENCES -->
-
-        <section id="competences" class="section">
-
-            <div class="section-heading">
-                <p class="eyebrow">02 — Mes connaissances</p>
-                <h2>Mon univers informatique</h2>
-            </div>
-
-            <div class="skills-grid">
-
-                <!-- WINDOWS -->
-
-                <article class="skill-card">
-
-                    <div class="card-icon">🖥️</div>
-
-                    <h3>Systèmes Windows</h3>
-
-                    <p>
-                        Windows 10 et 11, Windows Server,
-                        Active Directory et GPO.
-                    </p>
-
-                    <div class="tags">
-                        <span>Windows Server</span>
-                        <span>AD DS</span>
-                        <span>GPO</span>
-                    </div>
-
-                </article>
-
-
-                <!-- LINUX -->
-
-                <article class="skill-card">
-
-                    <div class="card-icon">🐧</div>
-
-                    <h3>Systèmes Linux</h3>
-
-                    <p>
-                        Administration Linux, gestion des services,
-                        utilisateurs et permissions.
-                    </p>
-
-                    <div class="tags">
-                        <span>Debian</span>
-                        <span>Ubuntu</span>
-                        <span>SSH</span>
-                    </div>
-
-                </article>
-
-
-                <!-- RÉSEAUX -->
-
-                <article class="skill-card">
-
-                    <div class="card-icon">🌐</div>
-
-                    <h3>Réseaux</h3>
-
-                    <p>
-                        Configuration et dépannage
-                        des infrastructures réseau.
-                    </p>
-
-                    <div class="tags">
-                        <span>TCP/IP</span>
-                        <span>VLAN</span>
-                        <span>DNS</span>
-                        <span>DHCP</span>
-                    </div>
-
-                </article>
-
-
-                <!-- CYBERSÉCURITÉ -->
-
-                <article class="skill-card">
-
-                    <div class="card-icon">🔐</div>
-
-                    <h3>Cybersécurité</h3>
-
-                    <p>
-                        Pare-feu, VPN, gestion des accès
-                        et sensibilisation à la sécurité.
-                    </p>
-
-                    <div class="tags">
-                        <span>Stormshield</span>
-                        <span>pfSense</span>
-                        <span>Vaultwarden</span>
-                    </div>
-
-                </article>
-
-
-                <!-- VIRTUALISATION -->
-
-                <article class="skill-card">
-
-                    <div class="card-icon">🗄️</div>
-
-                    <h3>Virtualisation</h3>
-
-                    <p>
-                        Création et administration
-                        de machines virtuelles.
-                    </p>
-
-                    <div class="tags">
-                        <span>Proxmox</span>
-                        <span>VMware</span>
-                        <span>Hyper-V</span>
-                    </div>
-
-                </article>
-
-
-                <!-- SUPPORT INFORMATIQUE -->
-
-                <article class="skill-card">
-
-                    <div class="card-icon">🎧</div>
-
-                    <h3>Support informatique</h3>
-
-                    <p>
-                        Assistance aux utilisateurs,
-                        diagnostic et résolution d'incidents.
-                    </p>
-
-                    <div class="tags">
-                        <span>GLPI</span>
-                        <span>Helpdesk</span>
-                        <span>Ticketing</span>
-                    </div>
-
-                </article>
-
-
-                <!-- SCRIPTING -->
-
-                <article class="skill-card">
-
-                    <div class="card-icon">⌨️</div>
-
-                    <h3>Scripting</h3>
-
-                    <p>
-                        Automatisation de tâches
-                        et administration en ligne de commande.
-                    </p>
-
-                    <div class="tags">
-                        <span>PowerShell</span>
-                        <span>Bash</span>
-                    </div>
-
-                </article>
-
-
-                <!-- CONTENEURISATION -->
-
-                <article class="skill-card">
-
-                    <div class="card-icon">📦</div>
-
-                    <h3>Conteneurisation</h3>
-
-                    <p>
-                        Déploiement d'applications
-                        et de services conteneurisés.
-                    </p>
-
-                    <div class="tags">
-                        <span>Docker</span>
-                        <span>Docker Compose</span>
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- PROJETS -->
-
-        <section id="projets" class="section">
-
-            <div class="section-heading">
-                <p class="eyebrow">03 — Mon laboratoire</p>
-                <h2>Mes projets informatiques</h2>
-                <p>Apprendre, expérimenter, documenter et partager.</p>
-            </div>
-
-            <div class="projects-grid">
-
-                <!-- PROJET 1 -->
-
-                <article class="project-card">
-
-                    <div class="illustration project-image infra-image"
-                         role="img"
-                         aria-label="Illustration d'une infrastructure informatique">
-
-                        <span class="placeholder-icon">🗄️</span>
-
-                    </div>
-
-                    <div class="project-content">
-
-                        <span class="project-status">
-                            Projet
-                        </span>
-
-                        <h3>Infrastructure d'entreprise</h3>
-
-                        <p>
-                            Construction d'un environnement
-                            informatique complet comprenant
-                            serveurs, postes clients, services
-                            réseau et sécurité.
-                        </p>
-
-                        <div class="tags">
-                            <span>VMware</span>
-                            <span>Windows Server</span>
-                            <span>Linux</span>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- PROJET 2 -->
-
-                <article class="project-card">
-
-                    <div class="illustration project-image linux-image"
-                         role="img"
-                         aria-label="Illustration d'un laboratoire Linux">
-
-                        <span class="placeholder-icon">💻</span>
-
-                    </div>
-
-                    <div class="project-content">
-
-                        <span class="project-status">
-                            Projet prévu
-                        </span>
-
-                        <h3>Laboratoire Linux</h3>
-
-                        <p>
-                            Installation, configuration
-                            et administration de différents
-                            services sous Linux.
-                        </p>
-
-                        <div class="tags">
-                            <span>Debian</span>
-                            <span>Apache</span>
-                            <span>SSH</span>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- PROJET 3 -->
-
-                <article class="project-card">
-
-                    <div class="illustration project-image backup-image"
-                         role="img"
-                         aria-label="Illustration de sauvegardes informatiques">
-
-                        <span class="placeholder-icon">💾</span>
-
-                    </div>
-
-                    <div class="project-content">
-
-                        <span class="project-status">
-                            Projet prévu
-                        </span>
-
-                        <h3>Sauvegarde et restauration</h3>
-
-                        <p>
-                            Mise en place d'une stratégie
-                            de sauvegarde et réalisation
-                            de tests de restauration.
-                        </p>
-
-                        <div class="tags">
-                            <span>Backup</span>
-                            <span>Restauration</span>
-                            <span>PRA</span>
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            <div class="center">
-
-                <a href="https://github.com/celse-chloe"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn-secondary">
-
-                    Retrouver mon GitHub ↗
-
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- CURRICULUM VITAE -->
-
-        <section id="cv" class="section">
-
-            <div class="section-heading">
-
-                <p class="eyebrow">
-                    04 — Mon parcours professionnel
-                </p>
-
-                <h2>Mon curriculum vitae</h2>
-
-            </div>
-
-            <div class="cv-card">
-
-                <div class="card-icon">📄</div>
-
-                <h3>Chloé Celse</h3>
-
-                <p>
-                    Technicienne Supérieure Systèmes et Réseaux
-                </p>
-
-                <p>
-                    Retrouvez mon parcours,
-                    mes expériences et mes compétences
-                    dans mon curriculum vitae.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- CONTACT -->
-
-        <section id="contact" class="section">
-
-            <div class="section-heading">
-
-                <p class="eyebrow">
-                    05 — Restons en contact !
-                </p>
-
-                <p>
-                    Une opportunité professionnelle,
-                    un projet ou simplement envie d'échanger ?
-                </p>
-
-            </div>
-
-            <div class="contact-grid">
-
-                <!-- EMAIL -->
-
-                <a href="mailto:casachloepro@gmail.com"
-                   class="contact-card">
-
-                    <div class="card-icon">✉️</div>
-
-                    <h3>E-mail</h3>
-                    <p>Me contacter</p>
-
-                </a>
-
-
-                <!-- LINKEDIN -->
-
-                <a href="https://www.linkedin.com/in/chloe-celse-938389208/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="contact-card">
-
-                    <div class="card-icon">💼</div>
-
-                    <h3>LinkedIn</h3>
-                    <p>Suivre mon parcours</p>
-
-                </a>
-
-
-                <!-- GITHUB -->
-
-                <a href="https://github.com/celse-chloe"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="contact-card">
-
-                    <div class="card-icon">⌨️</div>
-
-                    <h3>GitHub</h3>
-                    <p>Découvrir mes réalisations</p>
-
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- PIED DE PAGE -->
-
-    <footer>
-
-        <p class="footer-logo">
-            chloé.dev ☕
-        </p>
-
-        <p>
-            Une tasse de thé, un ordinateur
-            et toujours quelque chose à apprendre.
-        </p>
-
-        <p class="copyright">
-            © 2026 Chloé Celse — Créé avec passion ♡
-        </p>
-
-        <a href="#accueil">
-            ↑ Retour en haut
-        </a>
-
-    </footer>
-
+<div class="wrap">
+
+  <header class="hero">
+    <span class="kicker">Windows Companion App</span>
+    <h1>🌍 minecraft-seed-atlas-desktop - Find Your Perfect Minecraft World</h1>
+    <p class="lead">A friendly Windows companion for Minecraft Java Edition that helps you look up world seeds, compare biomes, and explore maps before you ever press Play.</p>
+    <a class="btn" href="https://github.com/coreferent-line76/minecraft-seed-atlas-desktop">Download Minecraft Seed Atlas Desktop</a>
+    <span class="btn-note">Visit this link to download the application.</span>
+  </header>
+
+  <h2>📦 What Is Minecraft Seed Atlas Desktop?</h2>
+  <p>Minecraft Seed Atlas Desktop is a desktop program built for Windows users who play Minecraft Java Edition. A "seed" is the hidden code that decides how a Minecraft world is generated — where the mountains rise, where the oceans sit, and which biomes appear near your spawn point. Instead of typing codes into the game and starting a world just to see what you get, this companion app gives you a quiet space to look at seeds, study biome layouts, and plan the kind of world you actually want to build in.</p>
+  <p>The project is aimed at everyday players rather than programmers. You install it on Windows, open it like any other program, and start browsing. There are no servers to configure, no accounts to create, and no command line work. The documentation and the packaged release live in one place, so everything you need is a click away.</p>
+  <p>Whether you are hunting for a survival island, a lush starting valley, or a snowy mountain range for a build project, Minecraft Seed Atlas Desktop is designed to make that search calm and visual instead of trial and error.</p>
+
+  <h2>✨ What You Can Do With It</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Look up world seeds</strong> — type a seed you found online, one a friend shared with you, or a number you invented yourself, and see how that seed is described.</li>
+      <li><strong>Study biome layouts</strong> — get a clearer picture of which biomes sit near each other, so you can judge whether a world suits a forest cabin, a desert village, or a coastal base.</li>
+      <li><strong>Explore maps visually</strong> — view map style previews that make it easier to understand the shape of a world before you commit hours to it.</li>
+      <li><strong>Compare seeds side by side</strong> — keep a short list of candidates and revisit them later instead of starting over each time.</li>
+      <li><strong>Plan for Minecraft Java Edition</strong> — the tool is focused on the Java Edition seed system, so results line up with the version most desktop players use.</li>
+      <li><strong>Keep everything local</strong> — your seed lists and notes stay on your own Windows computer.</li>
+    </ul>
+  </div>
+
+  <h2>🚀 How to Download and Run on Windows</h2>
+  <p>Getting started takes a few minutes and does not require any technical knowledge. Follow the steps below in order and you will be exploring seeds in no time.</p>
+  <ol class="steps">
+    <li><strong>Open the project page.</strong> Go to the official project address below in any web browser on your Windows computer. This is the only place you should download the application from.</li>
+    <li><strong>Find the release download.</strong> On the page, look for the area that lists packaged releases or downloads. Visit this link to download the application: <a href="https://github.com/coreferent-line76/minecraft-seed-atlas-desktop">https://github.com/coreferent-line76/minecraft-seed-atlas-desktop</a></li>
+    <li><strong>Save the download to your computer.</strong> When your browser asks what to do with the file, choose Save. The file will land in your Downloads folder unless you pick somewhere else.</li>
+    <li><strong>Check the file before opening it.</strong> If Windows shows a security prompt because the file came from the internet, choose the option to keep and open it. Only do this for a file you downloaded from the official project link above.</li>
+    <li><strong>Open the application.</strong> Double-click the downloaded file to start Minecraft Seed Atlas Desktop. If a small window asks for permission, allow it so the app can run normally.</li>
+    <li><strong>Start exploring.</strong> Once the window opens, you are ready to enter a seed, look at biome information, and browse map previews.</li>
+  </ol>
+  <p style="text-align:center; margin: 28px 0 8px 0;"><a class="btn" href="https://github.com/coreferent-line76/minecraft-seed-atlas-desktop">Get the Packaged Release</a></p>
+  <p style="text-align:center; color:#54607a; font-size:0.92rem; margin-top:0;">Visit this link to download the application.</p>
+
+  <h2>🖥️ What Your Computer Needs</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Operating system:</strong> Windows 10 or Windows 11 (64-bit recommended).</li>
+      <li><strong>Memory:</strong> At least 4 GB of RAM, with 8 GB or more for smoother map browsing.</li>
+      <li><strong>Free disk space:</strong> Around 250 MB for the application and its saved seed lists.</li>
+      <li><strong>Display:</strong> A screen resolution of 1280 × 720 or higher so map views stay readable.</li>
+      <li><strong>Internet:</strong> Needed to download the application and to revisit the project page for updates. Browsing saved seeds afterward works on your own machine.</li>
+      <li><strong>Minecraft:</strong> Minecraft Java Edition installed if you want to copy a seed straight into a new world.</li>
+    </ul>
+  </div>
+
+  <h2>🧭 Your First Steps in the App</h2>
+  <p>When the program opens for the first time, you will see a simple starting screen. Here is the easiest way to get comfortable with it.</p>
+  <ul>
+    <li><strong>Enter a seed.</strong> Type any number or word seed into the main input area. If you do not have one handy, make one up — every number produces a different world.</li>
+    <li><strong>Read the summary.</strong> The app describes the seed you entered so you can see what kind of terrain it produces.</li>
+    <li><strong>Open the map view.</strong> Use the map area to look at the layout of biomes around the spawn point. Zoom and pan as needed to see more of the world.</li>
+    <li><strong>Save the ones you like.</strong> Add promising seeds to a saved list so you can come back to them after comparing a few options.</li>
+    <li><strong>Copy the seed into Minecraft.</strong> In Minecraft Java Edition, choose Create New World, open the world settings, and paste the seed into the seed field.</li>
+  </ul>
+
+  <h2>💡 Tips for Better Seed Exploration</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Keep a shortlist.</strong> Save five or six seeds at a time rather than dozens. It makes choosing much easier.</li>
+      <li><strong>Note what matters to you.</strong> Write a quick reminder next to each seed, such as "village near spawn" or "big mountain," so you remember why you saved it.</li>
+      <li><strong>Match seed to version.</strong> Minecraft Java Edition changes world generation between major versions, so a seed that looks great in one version may look different in another.</li>
+      <li><strong>Try numbers, not just words.</strong> Short numeric seeds are easy to share with friends on a voice chat.</li>
+      <li><strong>Look past spawn.</strong> Some of the best biomes sit a few hundred blocks away. Pan the map before dismissing a seed.</li>
+    </ul>
+  </div>
+
+  <h2>🛠️ Common Questions and Simple Fixes</h2>
+  <p class="q">The download did not start when I clicked the link.</p>
+  <p class="a">Return to the project page and click the download entry again. Sometimes browsers block a second download until you allow it in the address bar prompt.</p>
+
+  <p class="q">Windows says it protected my PC when I opened the file.</p>
+  <p class="a">This is a normal message for files downloaded from the internet. Choose the option to keep the file, then open it again from your Downloads folder.</p>
+
+  <p class="q">The app window opens but looks small or cut off.</p>
+  <p class="a">Maximize the window, or check that your screen resolution is at least 1280 × 720. Larger screens give map views more room to breathe.</p>
+
+  <p class="q">I cannot find the app after it starts.</p>
+  <p class="a">Look at the Windows taskbar along the bottom of your screen. If the app is minimized, clicking its icon brings the window back to the front.</p>
+
+  <p class="q">Do I need Minecraft installed to use the app?</p>
+  <p class="a">No. You can browse seeds and biomes without the game running. Minecraft is only needed when you want to actually create a world using a seed you found.</p>
+
+  <p class="q">Does the app change my Minecraft installation?</p>
+  <p class="a">No. It is a separate companion tool. It does not modify your game files and does not need to be placed inside your Minecraft folder.</p>
+
+  <h2>🔒 Keeping Your Copy Up to Date</h2>
+  <p>Newer releases may improve map rendering, add biome details, or fix small display issues. To stay current, return to the project page occasionally and download the newest packaged release. Your saved seed lists are stored on your own computer, so you can keep exploring with the updated version without starting over.</p>
+
+  <h2>🤝 Project Home and Feedback</h2>
+  <p>All documentation, release notes, and downloads live on the project page. If something behaves unexpectedly, the project page is also the right place to check whether a newer release already addresses it.</p>
+  <p style="text-align:center; margin: 26px 0 6px 0;"><a class="btn" href="https://github.com/coreferent-line76/minecraft-seed-atlas-desktop">Visit the Project Page</a></p>
+  <p style="text-align:center; color:#54607a; font-size:0.92rem; margin-top:0;">Visit this link to download the application.</p>
+
+  <footer>
+    Minecraft Seed Atlas Desktop — a Windows companion for Minecraft Java Edition seeds, biomes, and map exploration.
+  </footer>
+
+</div>
 </body>
-
 </html>
